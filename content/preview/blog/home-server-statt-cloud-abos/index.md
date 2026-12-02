@@ -1,14 +1,29 @@
----
-title: "Eigener Home-Server statt Cloud-Abos: Kosten, Hardware und Grenzen"
-slug: "home-server-statt-cloud-abos"
-description: "Lohnt sich ein Home-Server? So kalkulierst du Strom und Gesamtkosten, wählst passende Hardware und planst Backups vor dem Umzug."
-draft: true
-robotsNoIndex: true
-robots: "noindex,nofollow"
-preview: true
-stage: "SOL_WRITER_DRAFT_FOR_REVIEW"
-research_date: "2026-09-30"
----
++++
+title = "Eigener Home-Server statt Cloud-Abos: Kosten, Hardware und Grenzen"
+slug = "home-server-statt-cloud-abos"
+description = "Lohnt sich ein Home-Server? So kalkulierst du Strom und Gesamtkosten, wählst passende Hardware und planst Backups vor dem Umzug."
+draft = true
+robotsNoIndex = true
+robots = "noindex,nofollow"
+noindex = true
+preview = true
+draft_banner = true
+hideMeta = true
+ShowShareButtons = false
+ShowPostNavLinks = false
+comments = false
+stage = "SOL_WRITER_DRAFT_FOR_REVIEW"
+research_date = "2026-09-30"
+
+[sitemap]
+  exclude = true
+
+[workflow]
+  content_state = "draft_generated"
+  editorial_status = "pass"
+  technical_status = "pass"
+  visual_status = "pass"
++++
 
 # Eigener Home-Server statt Cloud-Abos: Kosten, Hardware und Grenzen
 
@@ -284,7 +299,7 @@ Transparenz: Die Geräteangaben aus dem Video und die verlinkten Dokumentationen
 
 ## Quellen
 
-[^video]: Smart Home Nerd: [„Tschüss Cloud! Mein eigener Home-Server (nur 50 € Strom/Jahr)“](https://www.youtube.com/watch?v=39rKFTFuURM), veröffentlicht am 5. September 2026. Hardware- und Verbrauchsangaben sind Creator-Aussagen aus dem verifizierten Projektbrief, keine MATMAKSA-Messwerte.
+[^video]: Smart Home Nerd: [„Tschüss Cloud! Mein eigener Home-Server (nur 50 € Strom/Jahr)“](https://www.youtube.com/watch?v=39rKFTFuURM), veröffentlicht am 5. September 2026. Hardware- und Verbrauchsangaben stammen aus dem Video, keine eigenen Messwerte.
 [^hp]: HP: [EliteDesk 800 35W G4 Desktop Mini PC – Datenblatt (PDF)](https://www.bhphotovideo.com/lit_files/447151.pdf), Herstellerdokument über Händler-Mirror.
 [^intel-servicing]: Intel: [Support and Servicing Updates for Intel Processors](https://www.intel.com/content/www/us/en/support/topics/support-and-servicing-for-processors.html).
 [^intel-cpu]: Intel: [Core i5-8500T – Spezifikationen](https://www.intel.com/content/www/us/en/products/sku/129941/intel-core-i58500t-processor-9m-cache-up-to-3-50-ghz/specifications.html).
