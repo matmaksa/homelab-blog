@@ -236,6 +236,18 @@ Ziel: vorhandener Rechner oder günstiger gebrauchter Thin Client, 4 GB RAM, kle
 
 Geeignete Suchbegriffe sind zum Beispiel „Thin Client 4 GB SSD“ oder ältere Mini-Rechner aus Reihen wie Lenovo ThinkCentre Tiny, Dell OptiPlex Micro und HP EliteDesk Mini. Das sind Suchhilfen, keine Zusage, dass eine passende Variante in diesem Budget verfügbar ist.
 
+### Bauformen im Bild: drei Suchrichtungen
+
+Die folgenden **eigenen, neutralen Illustrationen** zeigen nur die typische kompakte Bauform und ordnen die im Budgetteil genannten Suchrichtungen zu. Sie sind keine exakten Gerätefotos, keine Logos und kein Kaufangebot. Für Modell- und Anschlussdetails öffnest du die jeweils verlinkte offizielle Herstellerseite; Generation, Ausstattung, Preis und Verfügbarkeit musst du beim konkreten Gerät prüfen.
+
+<div class="home-server-product-figures" role="group" aria-label="Neutrale Illustrationen kompakter Mini-PC-Bauformen" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1.5rem 0">
+  <figure style="margin:0"><img src="assets/lenovo-thinkcentre-tiny-neutral.svg" alt="Eigene neutrale Illustration einer kompakten Lenovo ThinkCentre Tiny Bauform; kein exaktes Gerätefoto" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption><strong>Lenovo ThinkCentre Tiny</strong><br>Eigene neutrale Illustration; Beispielabbildung, Modellgeneration prüfen. <a href="https://www.lenovo.com/ph/en/p/desktops/thinkcentre/m-series-tiny/lenovo-thinkcentre-m70q-gen-5-tiny-intel/len102c0052">Offizielle Lenovo-Produktseite</a></figcaption></figure>
+  <figure style="margin:0"><img src="assets/dell-optiplex-micro-neutral.svg" alt="Eigene neutrale Illustration einer kompakten Dell OptiPlex Micro Bauform; kein exaktes Gerätefoto" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption><strong>Dell OptiPlex Micro</strong><br>Eigene neutrale Illustration; Beispielabbildung, Modellgeneration prüfen. <a href="https://www.dell.com/en-us/shop/cty/spd/optiplex-7020-micro">Offizielle Dell-Produktseite</a></figcaption></figure>
+  <figure style="margin:0"><img src="assets/hp-elite-mini-neutral.svg" alt="Eigene neutrale Illustration einer kompakten HP Elite Mini beziehungsweise EliteDesk Mini Bauform; kein exaktes Gerätefoto" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption><strong>HP Elite Mini 800 G9</strong><br>Eigene neutrale Illustration; Beispielabbildung, Modellgeneration prüfen. <a href="https://support.hp.com/us-en/document/ish_5868444-5868508-16">Offizielle HP-Supportseite zum Modell</a></figcaption></figure>
+</div>
+
+<em>Rechtehinweis: Herstellerseiten und dortige Produktbilder dienen hier nur als verlinkte Modellreferenzen. Weil keine belastbare redaktionelle Bildlizenz festgestellt wurde, sind die eingebetteten Illustrationen selbst erstellt, markenfrei und keine Herstellerabbildungen.</em>
+
 Mögliche Budgetaufteilung:
 
 - höchstens 40 Euro für das vollständige Gerät

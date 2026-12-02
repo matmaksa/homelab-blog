@@ -1,0 +1,35 @@
+{
+  "article": "home-server-statt-cloud-abos",
+  "retrieved_at": "2026-12-02T09:56:24+01:00",
+  "decision": "Official product pages are linked as research references, but their image reuse terms do not provide a clear editorial reuse license in this task. No manufacturer pixels are embedded. The three embedded SVGs are original, brand-free neutral illustrations created for this preview.",
+  "assets": [
+    {
+      "file": "lenovo-thinkcentre-tiny-neutral.svg",
+      "family": "Lenovo ThinkCentre Tiny",
+      "model_example": "ThinkCentre M70q Gen 5 Tiny (Intel)",
+      "official_source_url": "https://www.lenovo.com/ph/en/p/desktops/thinkcentre/m-series-tiny/lenovo-thinkcentre-m70q-gen-5-tiny-intel/len102c0052",
+      "rights_status": "official product page found; no explicit image reuse license located; manufacturer image not embedded",
+      "attribution": "Source reference: Lenovo product page. Illustration: MATMAKSA, own neutral illustration.",
+      "sha256": "7c2df79625f82c8b97055c08573d8734f630eae0c57473b996f7f137afb09af4"
+    },
+    {
+      "file": "dell-optiplex-micro-neutral.svg",
+      "family": "Dell OptiPlex Micro",
+      "model_example": "OptiPlex 7020 Micro",
+      "official_source_url": "https://www.dell.com/en-us/shop/cty/spd/optiplex-7020-micro",
+      "rights_status": "official product page found; no explicit image reuse license located; manufacturer image not embedded",
+      "attribution": "Source reference: Dell product page. Illustration: MATMAKSA, own neutral illustration.",
+      "sha256": "874f942e8744f244d3fae01aec126338acab7b76e64cf293577aee876c94b8e9"
+    },
+    {
+      "file": "hp-elite-mini-neutral.svg",
+      "family": "HP Elite Mini / EliteDesk Mini",
+      "model_example": "HP Elite Mini 800 G9 Desktop PC",
+      "official_source_url": "https://support.hp.com/us-en/document/ish_5868444-5868508-16",
+      "rights_status": "official product page found; no explicit image reuse license located; manufacturer image not embedded",
+      "attribution": "Source reference: HP product page. Illustration: MATMAKSA, own neutral illustration.",
+      "sha256": "b6c38621c7161d79fefdf30270bbf91757e492d50353e42d558bd074f1fe30b3"
+    }
+  ],
+  "usage_note": "The article captions explicitly identify these as own neutral illustrations and not exact devices, offers, or manufacturer images. Official pages are linked for model-family orientation only."
+}
