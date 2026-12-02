@@ -1,29 +1,14 @@
-+++
-title = "Eigener Home-Server statt Cloud-Abos: Kosten, Hardware und Grenzen"
-slug = "home-server-statt-cloud-abos"
-description = "Lohnt sich ein Home-Server? So kalkulierst du Strom und Gesamtkosten, wählst passende Hardware und planst Backups vor dem Umzug."
-draft = true
-robotsNoIndex = true
-noindex = true
-preview = true
-draft_banner = true
-hideMeta = true
-ShowShareButtons = false
-ShowPostNavLinks = false
-comments = false
-stage = "SOL_WRITER_DRAFT_FOR_REVIEW"
-research_date = "2026-09-30"
-
-[sitemap]
-  exclude = true
-
-[workflow]
-  content_state = "draft_generated"
-  editorial_status = "pass"
-  technical_status = "pass"
-  visual_status = "pass"
-  seo_status = "pass"
-+++
+---
+title: "Eigener Home-Server statt Cloud-Abos: Kosten, Hardware und Grenzen"
+slug: "home-server-statt-cloud-abos"
+description: "Lohnt sich ein Home-Server? So kalkulierst du Strom und Gesamtkosten, wählst passende Hardware und planst Backups vor dem Umzug."
+draft: true
+robotsNoIndex: true
+robots: "noindex,nofollow"
+preview: true
+stage: "SOL_WRITER_DRAFT_FOR_REVIEW"
+research_date: "2026-09-30"
+---
 
 # Eigener Home-Server statt Cloud-Abos: Kosten, Hardware und Grenzen
 
@@ -39,26 +24,25 @@ Anwendungen wie Immich oder Nextcloud können Fotos und Dateien auf eigener Hard
 
 Wenn niemand im Haushalt den Betrieb übernehmen möchte, bleiben wichtige Daten bei einem verwalteten Anbieter oft besser aufgehoben. Eine Mischlösung ist ebenfalls sinnvoll: Dienste und Arbeitsdaten lokal, eine verschlüsselte Sicherung außer Haus. Das ist kein gescheitertes Selfhosting, sondern eine bewusste Aufgabenteilung.
 
-## Was das Video zeigt – und was daraus nicht folgt
+Der Einstieg kann trotzdem richtig Spaß machen: Du siehst direkt, wie ein Dienst, ein Netzwerk und ein Backup zusammenspielen, und baust etwas, das im Alltag tatsächlich nützlich ist. Der Trick ist, klein anzufangen. Ein überschaubarer Dienst mit Testdaten vermittelt mehr als fünf halbfertige Installationen mit wichtigen Familienfotos.
+
+## Was du aus dem Video mitnehmen kannst
 
 Anlass für diesen Artikel ist das Video „Tschüss Cloud! Mein eigener Home-Server (nur 50 € Strom/Jahr)“ von Smart Home Nerd vom 5. September 2026.[^video]
 
-Laut den für diesen Artikel bereitgestellten Videoangaben nutzt der Creator einen HP EliteDesk 800 G4 Mini mit Intel Core i5-8500T, 32 GB RAM, zwei 1-TB-NVMe-SSDs im RAID-1-Verbund und einer 500-GB-SATA-SSD. Genannt werden außerdem 2,5-GbE, Intel AMT und Unraid. Das beschreibt seinen Aufbau – es ist kein MATMAKSA-Hardwaretest.
+Der Creator nutzt laut den bereitgestellten Videoangaben einen HP EliteDesk 800 G4 Mini mit Intel Core i5-8500T, 32 GB RAM und mehreren SSDs. Zwei davon laufen als RAID 1, also als Spiegelung derselben Daten auf zwei Laufwerken. Genannt werden außerdem Unraid, ein 2,5-GbE-Netzwerkanschluss und rund 14 Watt Durchschnittsverbrauch.
 
-Vier Punkte solltest du getrennt betrachten:
-
-- Strom: 14 Watt im Mittel ergeben bei 0,40 €/kWh rechnerisch rund 49 Euro im Jahr. Damit stimmt die Rechnung, nicht automatisch der angenommene Verbrauch. Auch die genannten 25 Watt unter Last sind keine garantierte Obergrenze für andere Systeme.
-- Netzwerk: Das HP-Datenblatt nennt für dieses Modell integriertes Gigabit-Ethernet. 2,5-GbE gehört daher nicht zur zugesicherten Standardausstattung; wie der Anschluss im Video realisiert wurde, belegt das Datenblatt nicht.[^hp]
-- Fernverwaltung: Intel AMT setzt eine geeignete Plattform, passende Firmware und eine korrekte Einrichtung voraus. Der Prozessorname allein ist kein Kompatibilitätsnachweis.[^amt]
-- Datensicherheit: Zwei gespiegelte SSDs sind keine unabhängige Sicherung. RAID kann den Ausfall eines Datenträgers abfedern, schützt aber nicht vor versehentlichem Löschen, Schadsoftware oder dem Verlust des gesamten Rechners.
+Die Stromrechnung ist nachvollziehbar: 14 Watt bei 0,40 €/kWh ergeben rund 49 Euro pro Jahr. Ob ein anderer Mini-PC ebenfalls 14 Watt benötigt, lässt sich daraus nicht ableiten. Auch RAID 1 ersetzt kein Backup, weil gelöschte oder beschädigte Daten auf beide Laufwerke gelangen können. Die technischen Details zum konkreten Gerät findest du im nächsten Abschnitt.
 
 Auch ältere Hardware ist nicht automatisch ein guter Neukauf. Intel nennt für den i5-8500T den 30. Juni 2025 als Ende der Servicing Updates. Das bedeutet nicht, dass ein darauf installiertes Linux keine Updates mehr bekommt. Vor einem Gebrauchtkauf solltest du Firmware- und Plattformpflege trotzdem gesondert prüfen.[^intel-servicing] [^intel-cpu]
 
 ## Hardware nach Workload auswählen
 
-Schreibe zuerst auf, welche Anwendungen laufen sollen. Ergänze Datenmenge, gleichzeitige Nutzer sowie Anforderungen an virtuelle Maschinen oder Videokonvertierung. Erst danach lohnt sich der Modellvergleich.
+Schreibe zuerst auf, welche Anwendungen laufen sollen. Ergänze Datenmenge, gleichzeitige Nutzer sowie Anforderungen an virtuelle Maschinen oder Videokonvertierung (Transcoding), bei der der Server ein Video in ein passendes Format umrechnet. Erst danach lohnt sich der Modellvergleich.
 
-Ein gebrauchter Business-Mini-PC ist eine mögliche Bauform, kein Leistungsversprechen. Beim EliteDesk aus dem Video dokumentiert HP zwei RAM-Steckplätze, zwei M.2-Steckplätze für Speicher und einen 2,5-Zoll-Schacht. Die nutzbare Bestückung hängt von der Gerätevariante ab. Beim 35-Watt-Modell mit optionaler separater Grafikkarte kann laut Datenblatt nur eine M.2-SSD eingesetzt werden.[^hp]
+Ein gebrauchter Business-Mini-PC ist eine mögliche Bauform, kein Leistungsversprechen. Beim EliteDesk aus dem Video dokumentiert HP zwei RAM-Steckplätze, zwei M.2-Steckplätze für Speicher und einen 2,5-Zoll-Schacht. Die nutzbare Bestückung hängt von der Gerätevariante ab.
+
+> **Hinweis zum Gerät aus dem Video:** Das HP-Datenblatt nennt integriertes Gigabit-Ethernet, nicht 2,5-GbE als Standardausstattung. Beim 35-Watt-Modell mit optionaler separater Grafikkarte lässt sich laut Datenblatt nur eine M.2-SSD einsetzen. Intel AMT, eine Fernverwaltungsfunktion für kompatible Business-PCs, funktioniert nur mit passender Plattform, Firmware und Einrichtung. Prüfe deshalb immer die konkrete Gerätevariante; der Prozessorname allein belegt weder AMT noch den gezeigten Netzwerkanschluss.[^hp] [^amt]
 
 Prüfe beim konkreten Angebot deshalb nicht nur CPU und RAM:
 
@@ -73,7 +57,7 @@ Prüfe beim konkreten Angebot deshalb nicht nur CPU und RAM:
 
 Für einen gemischten Einstieg sind 16 GB RAM eine brauchbare Planungsgröße, aber keine universelle Mindestanforderung. Ein einzelner kleiner Dienst kann mit weniger auskommen. Immich zeigt, warum pauschale Aussagen wie „Container brauchen kaum RAM“ nicht helfen: Das Projekt nennt mindestens 6 GB und empfiehlt 8 GB RAM sowie vier CPU-Kerne. Für den Host und weitere Dienste brauchst du zusätzliche Reserve.[^immich-req]
 
-Für den amd64-Machine-Learning-Container von Immich gilt seit Version 3 zusätzlich die Anforderung x86-64-v2. Läuft dieser Container in einer VM, muss der konfigurierte CPU-Typ die benötigten Funktionen an den Gast weiterreichen. Prüfe das vor dem Kauf und bei der VM-Konfiguration erneut; für Immich-Komponenten ohne diesen Machine-Learning-Container ist daraus keine allgemeine x86-64-v2-Pflicht abzuleiten.[^immich-req]
+> **Immich und x86-64-v2:** Diese Anforderung betrifft den amd64-Machine-Learning-Container, der unter anderem die automatische Bilderkennung übernimmt, nicht automatisch jede Immich-Komponente. Prüfe bei einem älteren Gebraucht-PC, ob die CPU x86-64-v2 unterstützt. In einer virtuellen Maschine muss der gewählte virtuelle CPU-Typ diese Funktionen außerdem an den Gast weiterreichen; sonst kann der Container trotz geeigneter Host-CPU scheitern.[^immich-req]
 
 Für Jellyfin hängt der Bedarf stark davon ab, ob Endgeräte Medien direkt abspielen oder der Server sie umwandeln muss. Die Jellyfin-Dokumentation beschreibt Intel-Prozessoren der 7. bis 10. Generation weiterhin als nutzbar, führt sie aber nicht mehr als bevorzugten Neukauf. Kaufe einen i5-8500T daher nicht allein mit dem Versprechen, er sei „ideal für jeden Medienserver“.[^jellyfin]
 
@@ -96,9 +80,9 @@ Die folgende Tabelle enthält Rechenbeispiele, keine Messwerte und keinen deutsc
 
 Die 50-Euro-Aussage aus dem Video ist unter dessen Annahmen plausibel. Sie ist weder eine Gesamtkostenrechnung noch ein Versprechen für deinen Aufbau.
 
-Miss für eine belastbarere eigene Kalkulation den Verbrauch an der Steckdose über mehrere typische Tage. Der Zeitraum sollte Leerlauf, Fotoimport, Backups und Mediennutzung enthalten. Beziehe zusätzliche Laufwerke, mögliche USV-Verluste und neu angeschaffte Netzwerkgeräte ein.
+Miss für eine belastbarere eigene Kalkulation den Verbrauch an der Steckdose über mehrere typische Tage. Der Zeitraum sollte Leerlauf, Fotoimport, Backups und Mediennutzung enthalten. Beziehe zusätzliche Laufwerke, mögliche Verluste einer USV (unterbrechungsfreie Stromversorgung) und neu angeschaffte Netzwerkgeräte ein.
 
-Die TDP des Prozessors ersetzt diese Messung nicht. Intel führt den i5-8500T mit 35 Watt TDP; das ist nicht der durchschnittliche Verbrauch des vollständigen Mini-PCs an der Steckdose.[^intel-cpu]
+Die TDP, eine Auslegungsgröße für die Wärmeabfuhr des Prozessors, ersetzt diese Messung nicht. Intel führt den i5-8500T mit 35 Watt TDP; das ist nicht der durchschnittliche Verbrauch des vollständigen Mini-PCs an der Steckdose.[^intel-cpu]
 
 ## Gesamtkosten: Strom ist nur ein Posten
 
@@ -115,7 +99,7 @@ Das folgende Drei-Jahres-Beispiel ist ausdrücklich fiktiv. Es verwendet keine a
 | Rechner einschließlich System-SSD | einmalig | 200,00 € |
 | Separater Backup-Datenträger | einmalig | 70,00 € |
 | Strom | 15 W, 0,40 €/kWh, drei Jahre | 157,68 € |
-| Offsite-Sicherung | frei gewählter Ansatz: 24 €/Jahr | 72,00 € |
+| Offsite-Sicherung, also eine Kopie außerhalb der eigenen Wohnung | frei gewählter Ansatz: 24 €/Jahr | 72,00 € |
 | Ersatzteilreserve | frei gewählter Ansatz | 40,00 € |
 | Softwarelizenz | kostenlose Route im Beispiel | 0,00 € |
 | Summe | ohne bewertete Arbeitszeit | 539,68 € |
@@ -138,9 +122,9 @@ Wenn du Proxmox nutzt, betreibe einen Docker-Stack besser in einer eigenen Linux
 
 ### Unraid-Preise und Update-Regel
 
-Zum Recherchezeitpunkt am 30. September 2026 nennt Unraid regulär 49 US-Dollar für Starter, 109 US-Dollar für Unleashed und 249 US-Dollar für Lifetime. Das sind Dollarpreise des Anbieters, keine zugesicherten deutschen Euro-Endpreise. Steuern, Wechselkurs und Checkout-Bedingungen wurden nicht geprüft.[^unraid-buy]
+Zum Recherchezeitpunkt am 30. September 2026 nennt Unraid regulär 49 US-Dollar für Starter, 109 US-Dollar für Unleashed und 249 US-Dollar für Lifetime. Für deinen Kauf zählen die Preise, Steuern und Bedingungen, die der Anbieter im Checkout anzeigt.[^unraid-buy]
 
-Starter erlaubt bis zu sechs angeschlossene Speichergeräte. Dabei zählen nicht nur Datenplatten im Array. Laut FAQ sind ein eMMC-Gerät und ein USB-Gerät von der Zählung ausgenommen.[^unraid-faq]
+Starter erlaubt bis zu sechs angeschlossene Speichergeräte. Dabei zählen nicht nur Datenplatten im Array. Laut FAQ sind ein eMMC-Gerät, also fest verlöteter Flash-Speicher, und ein USB-Gerät von der Zählung ausgenommen.[^unraid-faq]
 
 Starter und Unleashed enthalten ein Jahr Updates. Die optionale Verlängerung kostet laut FAQ 36 US-Dollar für ein weiteres Jahr. Ohne Verlängerung bleibt die vorhandene Lizenz gültig. Patches innerhalb der eigenen Minor-Version bleiben verfügbar, solange diese Version unterstützt wird. Nach ihrem Supportende gibt es dafür keine weiteren Sicherheitspatches. Preise und Bedingungen können sich ändern: Prüfe sie vor dem Kauf erneut.[^unraid-faq]
 
@@ -153,17 +137,7 @@ Starter und Unleashed enthalten ein Jahr Updates. Die optionale Verlängerung ko
 | Immich | Eigene Foto- und Videosammlung verwalten | Ressourcenbedarf sowie Sicherung von Mediendateien und Datenbank beachten. Originale zunächst zusätzlich behalten.[^immich-req] [^immich-backup] |
 | Nextcloud | Dateien synchronisieren und teilen | Daten, Konfiguration und Datenbank sichern. Synchronisation allein ist kein Wiederherstellungsplan.[^nextcloud-files] [^nextcloud-backup] |
 | Home Assistant | Smart-Home-Zentrale auf eigener Hardware | Für die meisten Nutzer empfiehlt das Projekt Home Assistant OS. Die Container-Installation bietet keine integrierten Apps, die früher Add-ons hießen.[^ha-install] |
-| Passwortmanager | Besonders sensible Zugangsdaten selbst verwalten | Nicht als erstes Projekt. Updates, MFA, externe Sicherung und Notfallzugang müssen vorher funktionieren. |
-
-<div class="home-server-service-icons" role="group" aria-label="Beispiele für Home-Server-Dienste" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin:1.5rem 0">
-  <figure style="margin:0"><img src="assets/pihole.svg" alt="Pi-hole – neutrales Piktogramm für DNS-Filterung" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption>Pi-hole</figcaption></figure>
-  <figure style="margin:0"><img src="assets/jellyfin.svg" alt="Jellyfin – neutrales Piktogramm für Medienverwaltung" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption>Jellyfin</figcaption></figure>
-  <figure style="margin:0"><img src="assets/immich.svg" alt="Immich – neutrales Piktogramm für Fotosammlung" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption>Immich</figcaption></figure>
-  <figure style="margin:0"><img src="assets/nextcloud.svg" alt="Nextcloud – neutrales Piktogramm für Dateisynchronisation" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption>Nextcloud</figcaption></figure>
-  <figure style="margin:0"><img src="assets/home-assistant.svg" alt="Home Assistant – neutrales Piktogramm für Smart-Home-Zentrale" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption>Home Assistant</figcaption></figure>
-</div>
-
-*Die Illustrationen sind eigene, neutrale Piktogramme und keine offiziellen Logos oder Benutzeroberflächen.*
+| Passwortmanager | Besonders sensible Zugangsdaten selbst verwalten | Nicht als erstes Projekt. Updates, MFA (Anmeldung mit einem zusätzlichen Faktor), externe Sicherung und Notfallzugang müssen vorher funktionieren. |
 
 Für einen reinen Home-Assistant-Rechner ist Home Assistant OS die naheliegende Route. Soll dasselbe Gerät mehrere getrennte Systeme tragen, kann HA OS in einer VM laufen. Ein eigener Server macht angebundene Herstellerintegrationen aber nicht automatisch cloudfrei. Prüfe vor einer Kündigung die Geräte und Funktionen, die du tatsächlich nutzt.[^ha-install]
 
@@ -173,7 +147,7 @@ Unterscheide drei Betriebsarten:
 
 1. Lokal: Die Anwendung ist nur im Heimnetz erreichbar.
 2. Über VPN: Dein Endgerät verbindet sich zunächst mit einem abgesicherten Zugang zum Heimnetz. Home Assistant beschreibt diese Möglichkeit ausdrücklich.[^ha-remote]
-3. Öffentlich: Die Anwendung ist ohne privaten VPN-Zugang aus dem Internet erreichbar. Damit übernimmst du zusätzliche Verantwortung für die exponierte Anwendung.
+3. Öffentlich: Die Anwendung ist ohne privaten VPN-Zugang aus dem Internet erreichbar, häufig über einen Reverse Proxy, der Anfragen aus dem Internet an den internen Dienst weiterleitet. Damit übernimmst du zusätzliche Verantwortung für die exponierte Anwendung.
 
 Für Einsteiger ist „LAN zuerst, VPN bei Bedarf“ meist die risikoärmere Reihenfolge. Das bedeutet nicht, dass jedes VPN ohne erreichbaren Endpunkt auskommt. Je nach Lösung braucht der VPN-Dienst selbst eine Freigabe oder arbeitet über ausgehende Verbindungen. Auch VPN-Software benötigt Updates.
 
@@ -188,7 +162,7 @@ Bevor persönliche Daten auf den Server kommen:
 - Neben IPv4-Portweiterleitungen auch IPv6-Firewallregeln und automatische Freigaben prüfen.
 - Update- und Backup-Fehler regelmäßig kontrollieren.
 
-Das ist eine konservative Startkonfiguration, keine Sicherheitszertifizierung. CISA empfiehlt unter anderem zeitnahe Patches, begrenzte Exposition, starke Zugriffskontrollen und getestete Sicherungen.[^cisa-ransomware] [^cisa-mfa]
+Diese konservative Startkonfiguration senkt Risiken, beseitigt sie aber nicht. CISA empfiehlt unter anderem zeitnahe Patches, begrenzte Exposition, starke Zugriffskontrollen und getestete Sicherungen.[^cisa-ransomware] [^cisa-mfa]
 
 ## Backup: RAID ist nicht die zweite Kopie
 
@@ -200,7 +174,7 @@ Ein möglicher Aufbau:
 
 - Arbeitskopie auf der Server-SSD
 - versionierte Sicherung auf einer externen HDD
-- verschlüsselte Offsite-Kopie
+- verschlüsselte Offsite-Kopie, also eine Sicherung an einem anderen Ort
 
 Bewahre den Entschlüsselungsschlüssel unabhängig vom Server auf. Eine dauerhaft angeschlossene USB-Platte erfüllt das Offsite-Ziel nicht. Eine zweite Partition derselben SSD ist ebenfalls keine unabhängige Kopie.
 
@@ -217,7 +191,7 @@ Sichere nicht nur die sichtbaren Dateien:
 3. Prüfe Inhalt und Lesbarkeit. Bei Anwendungen testest du zusätzlich Anmeldung, Datenbank und Zuordnung der Dateien.
 4. Notiere Schritte, benötigte Schlüssel und Dauer. Wiederhole den Test nach größeren Änderungen.
 
-Das ist ein empfohlener Ablauf. Für diesen Artikel wurde kein Restore durchgeführt. Ein konkretes Proxmox-Beispiel findest du im [MATMAKSA-Guide zur USB-Festplatte als Backup-Ziel](https://matmaksa.de/posts/proxmox-usb-festplatte-backup-ziel/).
+Ein konkretes Proxmox-Beispiel findest du im [MATMAKSA-Guide zur USB-Festplatte als Backup-Ziel](https://matmaksa.de/posts/proxmox-usb-festplatte-backup-ziel/).
 
 ## Wann die Cloud die bessere Wahl bleibt
 
@@ -235,6 +209,8 @@ Die folgenden Beträge sind selbst gesetzte Budgetobergrenzen vom 30. September 
 
 Ziel: vorhandener Rechner oder günstiger gebrauchter Thin Client, 4 GB RAM, kleine vorhandene SSD und kabelgebundenes Netzwerk. Starte nur einen DNS-Filter oder einen ähnlich begrenzten Dienst.
 
+Geeignete Suchbegriffe sind zum Beispiel „Thin Client 4 GB SSD“ oder ältere Mini-Rechner aus Reihen wie Lenovo ThinkCentre Tiny, Dell OptiPlex Micro und HP EliteDesk Mini. Das sind Suchhilfen, keine Zusage, dass eine passende Variante in diesem Budget verfügbar ist.
+
 Mögliche Budgetaufteilung:
 
 - höchstens 40 Euro für das vollständige Gerät
@@ -245,6 +221,8 @@ Das setzt ein passendes Angebot oder vorhandene Teile voraus. Eine neue große D
 ### Bis 150 Euro: Wenige Dienste mit separater Sicherung
 
 Ziel: gebrauchter Business-Mini-PC mit 8 GB RAM, 256-GB-SSD und Gigabit-LAN, darauf Linux und ein kleiner Compose-Stack.
+
+Suche zum Beispiel nach „Lenovo ThinkCentre Tiny 8 GB 256 GB“, „Dell OptiPlex Micro 8 GB SSD“ oder „HP EliteDesk Mini 8 GB“. Modellreihe und Gehäuseform allein reichen nicht: Prüfe Prozessorgeneration, RAM-Bestückung, SSD, Netzteil und die genaue Gerätevariante.
 
 Mögliche Budgetaufteilung:
 
@@ -257,6 +235,8 @@ Auch das ist ein Suchbudget, kein Nachweis eines verfügbaren Angebots. Für per
 ### Bis 300 Euro: Mehr Reserve, weiterhin ein einzelner Server
 
 Ziel: Mini-PC mit 16 GB RAM, 500-GB-SSD und einem für deine Anwendungen geeigneten Prozessor.
+
+Als Ausgangspunkt eignen sich Suchkombinationen wie „ThinkCentre Tiny 16 GB 512 GB“, „OptiPlex Micro 16 GB NVMe“ oder „EliteDesk Mini 16 GB“. Vergleiche die konkrete Generation und Ausstattung. Unter demselben Reihennamen können CPU, Anschlüsse, Laufwerksschächte und Netzteil deutlich abweichen.
 
 Mögliche Budgetaufteilung:
 
@@ -290,7 +270,7 @@ Für die nächsten Schritte:
 
 Erst Workload und Backup klären, dann Hardware auswählen. Ein niedriger Leerlaufwert allein ist kein Kaufgrund.
 
-Transparenz: Dieser Artikel ist eine recherchierte Entscheidungshilfe, kein eigener Test des im Video gezeigten Geräts. Wir haben für diesen Artikel weder den Stromverbrauch eines Geräts gemessen noch eine Installation oder einen Restore durchgeführt. Die Budgetaufteilungen sind Planungsbeispiele und keine Marktpreisvergleiche. Der Entwurf enthält keine Affiliate- oder Händlerlinks. Ein Kauf ist nicht erforderlich; vorhandene geeignete Hardware kann der bessere Einstieg sein.
+Transparenz: Die Geräteangaben aus dem Video und die verlinkten Dokumentationen wurden redaktionell eingeordnet; eigene Messungen oder Praxistests sind daraus nicht abzuleiten. Budgets und Kostenrechnungen sind Planungsbeispiele. Der Entwurf enthält keine Affiliate- oder Händlerlinks, und vorhandene geeignete Hardware kann der bessere Einstieg sein.
 
 ## Quellen
 
@@ -316,49 +296,3 @@ Transparenz: Dieser Artikel ist eine recherchierte Entscheidungshilfe, kein eige
 [^cisa-backup]: CISA/US-CERT: [Data Backup Options (PDF)](https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf). Grundlagenquelle von 2012; verwendet wird die 3-2-1-Regel.
 [^cisa-mfa]: CISA: [Require Multifactor Authentication](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/require-multifactor-authentication).
 [^proxmox-backup]: Proxmox: [vzdump-Dokumentation im offiziellen Repository](https://raw.githubusercontent.com/proxmox/pve-docs/master/vzdump.adoc).
-
----
-
-## Redaktioneller Evidenzanhang – nicht für die öffentliche Artikelseite
-
-### Evidenzklassen
-
-- DOKUMENTIERT: Eine Primärdokumentation stützt den konkreten Claim.
-- CREATOR: Aussage des Video-Creators; kein eigener Mess- oder Gerätenachweis.
-- RECHNUNG: Reproduzierbare Rechnung mit ausdrücklich hypothetischen Eingaben.
-- EMPFEHLUNG: Konservative redaktionelle Planungsentscheidung; kein Benchmark oder Hersteller-Mindestwert.
-- ABLEITUNG: Schluss aus Architektur und Quellen; im Artikel als Einordnung erkennbar.
-- OFFEN: Kein verifizierter Nachweis; deshalb kein entsprechendes Versprechen.
-
-### Claim-to-source-Matrix
-
-| Claim-Gruppe | Klasse | Quelle/Grundlage | Erhaltene Grenze |
-| --- | --- | --- | --- |
-| Videoausstattung, 14 W, 25 W und 0,40 €/kWh | CREATOR | Video/Projektbrief | Keine eigene Messung oder erneute Transkriptanalyse |
-| Rund 50 €/Jahr | RECHNUNG | 14 W × 8.760 h × 0,40 €/kWh | Stromkosten, kein TCO und keine Verbrauchsgarantie |
-| HP serienmäßig mit GbE statt zugesichertem 2,5-GbE | DOKUMENTIERT | HP-Datenblatt | Individueller Umbau im Video unbekannt |
-| Steckplätze und dGPU-Ausnahme | DOKUMENTIERT | HP-Datenblatt | Konkrete Gerätevariante und Lieferumfang prüfen |
-| Intel-Servicing und 35-W-TDP | DOKUMENTIERT/ABLEITUNG | Intel | Weder Linux-EOL noch Steckdosenverbrauch daraus ableiten |
-| 16-GB-Planungsziel und Hardwareauswahl | EMPFEHLUNG | Redaktionsmethodik, konkrete Grenzen aus Immich/Jellyfin | Keine universelle Mindestkonfiguration |
-| Stromtabelle | RECHNUNG | 8.760 h/Jahr; 5/10/14/15/25 W; 0,30/0,40/0,50 €/kWh | Keine Messwerte und kein Marktmittel |
-| TCO 539,68 € bzw. 14,99 €/Monat | RECHNUNG/EMPFEHLUNG | Fiktive Drei-Jahres-Annahmen | Keine Angebote; Arbeitszeit nicht bewertet |
-| Proxmox, Compose und Unraid | DOKUMENTIERT/EMPFEHLUNG | Hersteller-/Projektdokumentationen | Unterschiedliche Ebenen; Docker-VM ist Empfehlung |
-| Unraid 49/109/249 USD, 36 USD Verlängerung und Patchregel | DOKUMENTIERT | Unraid-Kaufseite und FAQ, Stand 30.09.2026 | Keine deutschen Checkout-Endpreise; vor Kauf neu prüfen |
-| Immich RAM und CPU; x86-64-v2 seit v3 für den amd64-Machine-Learning-Container; VM statt Docker-in-LXC | DOKUMENTIERT | Immich-Anforderungen | Keine allgemeine x86-64-v2-Pflicht für Immich ohne diesen ML-Container; kein Installationstest und kein 4-GB-Fullstack-Versprechen |
-| Jellyfin und Transcoding | DOKUMENTIERT | Jellyfin-Dokumentation | Keine erfundenen Stream-Zahlen; ältere Intel-CPUs nicht pauschal unbrauchbar |
-| Pi-hole, Immich, Nextcloud und Home Assistant | DOKUMENTIERT/EMPFEHLUNG | jeweilige Projektdokumentation | Kein automatischer Ersatz aller Cloud-Funktionen |
-| LAN, VPN und öffentliche Exposition | DOKUMENTIERT/ABLEITUNG | Home Assistant und CISA | Kein Versprechen, dass VPN grundsätzlich ohne erreichbaren Endpunkt auskommt |
-| RAID ist kein Backup; 3-2-1 und Restore | DOKUMENTIERT/ABLEITUNG/EMPFEHLUNG | CISA, Spiegelungsprinzip | Kein Restore für diesen Artikel ausgeführt |
-| Proxmox Bind-/Device-Mounts | DOKUMENTIERT | offizielle vzdump-Dokumentation | Externe Daten separat sichern |
-| Budgetstufen 50/150/300 € | EMPFEHLUNG/RECHNUNG | selbst gesetzte Obergrenzen | Keine Marktpreise oder verfügbaren Komplettangebote; Strom/Offsite extra |
-| Vier interne CTA-Ziele | DOKUMENTIERT/redaktionell | geprüfte MATMAKSA-URLs | Historische Preise der Zielartikel nicht übernommen |
-
-### Rechenannahmen und offengelegte Grenzen
-
-- Strom: 8.760 Betriebsstunden pro Jahr; angenommene mittlere Leistungen 5, 10, 14, 15 und 25 Watt.
-- Tarife: 0,30, 0,40 und 0,50 €/kWh als Szenarien, nicht als Marktmittel.
-- TCO: 200 € Rechner, 70 € Backup-Datenträger, 15 W bei 0,40 €/kWh über drei Jahre, 24 €/Jahr Offsite, 40 € Ersatzteilreserve, 0 € Softwarelizenz; Arbeitszeit nicht bewertet.
-- Kein eigener Hardware-, Leistungs- oder Stromtest.
-- Keine Installation, kein Restore und kein Marktpreisvergleich.
-- Keine Affiliate-Links im Writer-Draft.
-- Keine Zusage, dass ein einzelner Home-Server alle Cloud-Abos ersetzt.
