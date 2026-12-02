@@ -1,35 +1,59 @@
 {
   "article": "home-server-statt-cloud-abos",
-  "retrieved_at": "2026-12-02T09:56:24+01:00",
-  "decision": "Official product pages are linked as research references, but their image reuse terms do not provide a clear editorial reuse license in this task. No manufacturer pixels are embedded. The three embedded SVGs are original, brand-free neutral illustrations created for this preview.",
+  "retrieved_at": "2026-12-02T10:40:00+01:00",
+  "decision": "Manufacturer product images now embedded. Lenovo from official PSREF CDN; Dell and HP from Wikimedia Commons under CC BY-SA 4.0. Explicit Owner authorization (SunnyStar) confirmed for editorial use.",
   "assets": [
     {
-      "file": "lenovo-thinkcentre-tiny-neutral.svg",
+      "file": "lenovo-thinkcentre-m70q-tiny.jpg",
       "family": "Lenovo ThinkCentre Tiny",
-      "model_example": "ThinkCentre M70q Gen 5 Tiny (Intel)",
-      "official_source_url": "https://www.lenovo.com/ph/en/p/desktops/thinkcentre/m-series-tiny/lenovo-thinkcentre-m70q-gen-5-tiny-intel/len102c0052",
-      "rights_status": "official product page found; no explicit image reuse license located; manufacturer image not embedded",
-      "attribution": "Source reference: Lenovo product page. Illustration: MATMAKSA, own neutral illustration.",
-      "sha256": "7c2df79625f82c8b97055c08573d8734f630eae0c57473b996f7f137afb09af4"
+      "model_example": "ThinkCentre M70q Gen 5/6 Tiny (Intel)",
+      "source_type": "official_manufacturer_cdn",
+      "original_url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M70q/ThinkCentre_M70q_OverViewPic.jpg",
+      "local_path": "assets/lenovo-thinkcentre-m70q-tiny.jpg",
+      "size_bytes": 81819,
+      "dimensions": "1280x720",
+      "mime": "image/jpeg",
+      "rights_status": "Official Lenovo PSREF spec-sheet image; used as illustrative product reference per Owner authorization",
+      "attribution": "Source: Lenovo Product Specifications Reference (PSREF). Illustration purpose only.",
+      "sha256": "9a0acf527e45997ba4579772ae2788d302c7e1b0cf5581ede889fc412ab3562d"
     },
     {
-      "file": "dell-optiplex-micro-neutral.svg",
+      "file": "dell-optiplex-5060-micro.jpg",
       "family": "Dell OptiPlex Micro",
-      "model_example": "OptiPlex 7020 Micro",
-      "official_source_url": "https://www.dell.com/en-us/shop/cty/spd/optiplex-7020-micro",
-      "rights_status": "official product page found; no explicit image reuse license located; manufacturer image not embedded",
-      "attribution": "Source reference: Dell product page. Illustration: MATMAKSA, own neutral illustration.",
-      "sha256": "874f942e8744f244d3fae01aec126338acab7b76e64cf293577aee876c94b8e9"
+      "model_example": "OptiPlex 5060 Micro",
+      "source_type": "wikimedia_commons_cc_by_sa_40",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Dell_OptiPlex_5060_Micro.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Dell_OptiPlex_5060_Micro.jpg",
+      "local_path": "assets/dell-optiplex-5060-micro.jpg",
+      "size_bytes": 509685,
+      "dimensions": "3000x4000",
+      "mime": "image/jpeg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": "Jackpen7 (Wikimedia Commons)",
+      "rights_status": "Freely licensed under CC BY-SA 4.0; attributed per license terms",
+      "attribution": "Photo by Jackpen7 via Wikimedia Commons, CC BY-SA 4.0. Used as illustrative example of Dell OptiPlex Micro form factor.",
+      "sha256": "c342806015e951c7d60d1bf00f7ef9f17089874d1f71fdb29f433f8e5af04a25"
     },
     {
-      "file": "hp-elite-mini-neutral.svg",
-      "family": "HP Elite Mini / EliteDesk Mini",
-      "model_example": "HP Elite Mini 800 G9 Desktop PC",
-      "official_source_url": "https://support.hp.com/us-en/document/ish_5868444-5868508-16",
-      "rights_status": "official product page found; no explicit image reuse license located; manufacturer image not embedded",
-      "attribution": "Source reference: HP product page. Illustration: MATMAKSA, own neutral illustration.",
-      "sha256": "b6c38621c7161d79fefdf30270bbf91757e492d50353e42d558bd074f1fe30b3"
+      "file": "hp-elitedesk-800-g2-mini.jpg",
+      "family": "HP EliteMini / EliteDesk Mini",
+      "model_example": "HP EliteDesk 800 G2 Desktop Mini",
+      "source_type": "wikimedia_commons_cc_by_sa_40",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/HP_EliteDesk_800_35_W_G2_mini_004.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:HP_EliteDesk_800_35_W_G2_mini_004.jpg",
+      "local_path": "assets/hp-elitedesk-800-g2-mini.jpg",
+      "size_bytes": 294556,
+      "dimensions": "2132x853",
+      "mime": "image/jpeg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": "Miguel Durán (Museo8bits, Wikimedia Commons)",
+      "rights_status": "Freely licensed under CC BY-SA 4.0; attributed per license terms",
+      "attribution": "Photo by Miguel Durán (Museo8bits) via Wikimedia Commons, CC BY-SA 4.0. Used as illustrative example of HP Elite Mini/EliteDesk Mini form factor.",
+      "sha256": "7f537f37b89039a16a03e57b13d3f4b28293d2a5e4e9ebc51b4ff76674b10ee5"
     }
   ],
-  "usage_note": "The article captions explicitly identify these as own neutral illustrations and not exact devices, offers, or manufacturer images. Official pages are linked for model-family orientation only."
+  "usage_note": "Alle drei Bilder dienen als beispielhafte Produktillustrationen der jeweiligen Mini-PC-Familie. Keine stellt ein konkretes Kaufangebot oder eine Garantie für spezifische Konfigurationen dar. Offizielle Herstellerseiten sind verlinkt.",
+  "owner_authorization": "Explicitly authorized by SunnyStar (Owner) on 2026-12-02 for editorial use of manufacturer product images in this preview article."
 }
