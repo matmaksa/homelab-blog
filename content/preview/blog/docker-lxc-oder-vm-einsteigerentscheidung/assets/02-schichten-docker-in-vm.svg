@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Schichtenmodell: Docker kann in einer Linux-VM laufen</title>
+  <desc id="desc">Fünf übereinanderliegende Ebenen zeigen Hardware, eine optionale Virtualisierungsplattform, eine Linux-VM, Docker und die Anwendung. Ein Hinweis erklärt, dass die Virtualisierungsplattform optional ist.</desc>
+  <rect width="1200" height="760" fill="#0b1220"/>
+  <text x="600" y="70" fill="#f8fafc" font-family="Arial, sans-serif" font-size="38" font-weight="700" text-anchor="middle">Eine mögliche Schichtung</text>
+  <text x="600" y="108" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">Docker in einer Linux-VM – nicht die einzige richtige Lösung</text>
+
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="210" y="145" width="780" height="88" rx="18" fill="#ef4444"/>
+    <text x="600" y="199" fill="#ffffff" font-size="30" font-weight="700">App, zum Beispiel Pi-hole oder Jellyfin</text>
+
+    <path d="M600 241v28" stroke="#94a3b8" stroke-width="5" marker-end="url(#arrow)"/>
+    <rect x="250" y="274" width="700" height="88" rx="18" fill="#f97316"/>
+    <text x="600" y="328" fill="#ffffff" font-size="30" font-weight="700">Docker</text>
+
+    <path d="M600 370v28" stroke="#94a3b8" stroke-width="5" marker-end="url(#arrow)"/>
+    <rect x="290" y="403" width="620" height="88" rx="18" fill="#2563eb"/>
+    <text x="600" y="457" fill="#ffffff" font-size="30" font-weight="700">Linux-VM</text>
+
+    <path d="M600 499v28" stroke="#94a3b8" stroke-width="5" marker-end="url(#arrow)"/>
+    <rect x="330" y="532" width="540" height="88" rx="18" fill="#7c3aed" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="12 9"/>
+    <text x="600" y="571" fill="#ffffff" font-size="27" font-weight="700">optionale Virtualisierung</text>
+    <text x="600" y="601" fill="#ede9fe" font-size="20">zum Beispiel Proxmox VE</text>
+
+    <path d="M600 628v28" stroke="#94a3b8" stroke-width="5" marker-end="url(#arrow)"/>
+    <rect x="370" y="661" width="460" height="70" rx="18" fill="#334155"/>
+    <text x="600" y="706" fill="#ffffff" font-size="29" font-weight="700">Hardware</text>
+  </g>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+</svg>

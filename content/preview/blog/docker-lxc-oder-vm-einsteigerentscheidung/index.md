@@ -1,6 +1,6 @@
 +++
-title = "Docker, LXC oder VM? Die Einsteigerentscheidung vor dem ersten Dienst"
-description = "Docker, LXC oder VM – woran erkennst du, welche Virtualisierung für deinen ersten Homelab-Dienst passt, ohne Benchmark oder Lab-Test."
+title = "Docker, LXC oder VM? So wählst du für dein erstes Homelab-Projekt"
+description = "Eine verständliche Entscheidungshilfe für Docker, LXC und virtuelle Maschinen – mit echten App-Beispielen und einem sicheren nächsten Schritt."
 slug = "docker-lxc-oder-vm-einsteigerentscheidung"
 draft = true
 robotsNoIndex = true
@@ -16,8 +16,8 @@ preview_content_type = "article_draft"
 publish_eligible = false
 approved_for_publish = false
 content_state = "reviewer_pass_preview_validation"
+source_task = "t_eca197fc"
 affiliate = "NONE"
-source_task = "t_e61b8900"
 
 [sitemap]
   exclude = true
@@ -30,157 +30,151 @@ source_task = "t_e61b8900"
   seo_status = "pass"
 +++
 
-# Docker, LXC oder VM? Die Einsteigerentscheidung vor dem ersten Dienst
+# Docker, LXC oder VM? So wählst du für dein erstes Homelab-Projekt
 
-Du willst im Homelab deinen ersten Dienst starten und stolperst sofort über drei Begriffe: Docker, LXC und VM. Alle drei können Software getrennt vom restlichen System ausführen. Sie verpacken aber nicht dasselbe.
+Du möchtest Pi-hole, Home Assistant oder Jellyfin im Heimnetz betreiben. Noch bevor du anfängst, begegnen dir drei Möglichkeiten: Docker, LXC und VM. Welche davon brauchst du?
 
-Die kurze Entscheidungsregel:
+Dieser Artikel hilft dir bei genau dieser Entscheidung. Er ist keine Installationsanleitung und setzt Proxmox nicht voraus.
 
-- **Docker**, wenn du vor allem eine Anwendung betreiben willst.
-- **LXC**, wenn du ein kleines Linux-System mit eigenen Diensten verwalten willst.
-- **VM**, wenn du ein vollständiges Gastbetriebssystem, einen eigenen Kernel oder eine stärkere Trennung vom Host brauchst.
+Die Kurzfassung:
 
-Für ein erstes Projekt musst du nicht die perfekte Plattform für alle späteren Dienste finden. Wähle die kleinste Variante, die dein aktuelles Ziel erfüllt. Entscheidend ist außerdem, dass du von Anfang an weißt, wo Konfiguration und Nutzdaten liegen.
+- **Docker**, wenn eine Anwendung im Mittelpunkt steht und du bereits ein passendes Betriebssystem hast.
+- **LXC**, wenn du ein kleines Linux-System mit eigenen Paketen und Diensten verwalten möchtest.
+- **VM**, wenn du ein vollständiges Betriebssystem mit eigener Systembasis brauchst oder bewusst stärker vom Host trennen willst.
 
-![Vergleichsgrafik: Docker verpackt eine Anwendung, LXC ein Linux-System und eine VM ein vollständiges Gastbetriebssystem.](01-docker-lxc-vm-entscheidung.svg)
+Du musst dich damit nicht für dein ganzes Homelab festlegen. Entscheide für das erste Projekt, nicht für alle denkbaren Projekte.
 
-*Bildnachweis: deterministische lokale MATMAKSA-Grafik aus dem Content-Brief, selbst erstellt, ohne externe Pixel oder Logos. Original: `01-docker-lxc-vm-entscheidung.svg`; SHA256: `27c77e5367f2eb8097a8d51a2f1b3813868e1bc708199ea395331ef84ad193da`.*
+![Vergleich: Docker verpackt vor allem eine Anwendung, LXC ein Linux-System und eine VM einen vollständigen virtuellen Rechner.](assets/01-docker-lxc-vm-entscheidung.svg)
 
-## Fünf Begriffe, die du auseinanderhalten solltest
+*Eigene schematische Grafik.*
 
-Der **Host** ist der Rechner beziehungsweise das Betriebssystem, das deine virtuelle Umgebung bereitstellt. Ein **Gast** ist das darin ausgeführte System. Bei einer VM ist dieser Gast ein vollständiges Betriebssystem mit eigenem Kernel. Docker- und LXC-Container teilen sich dagegen den Kernel des Systems, auf dem sie laufen.[1]
+## Erst die Ebenen verstehen
 
-Die Proxmox-Einordnung zu Systemcontainern beruht auf der Proxmox Container Toolkit Dokumentation.[3]
+Der **Host** ist der Rechner oder das Betriebssystem, auf dem deine Umgebung läuft. Eine **App** ist der eigentliche Dienst, zum Beispiel Pi-hole. Eine **VM** ist ein virtueller Rechner mit eigenem Betriebssystem.
 
-Eine **Anwendung** ist dein eigentlicher Dienst, etwa eine Weboberfläche oder eine Datenbank. Ein **Container** kapselt Prozesse und deren Dateien. Das **Image** ist bei Docker die unveränderliche Vorlage, aus der ein Container startet. Schreibvorgänge landen zunächst in einer beschreibbaren Container-Schicht. Löschst du den Container, verschwinden Daten in dieser Schicht mit ihm. Dauerhafte Daten gehören deshalb in ein Volume oder einen Bind Mount außerhalb dieser Schicht.[1]
+Der **Kernel** ist der Kern eines Betriebssystems. Er vermittelt zwischen Software und Hardware. Eine VM bringt einen eigenen Kernel mit. Docker- und LXC-Container teilen den Kernel des Systems, auf dem sie laufen.[1][2]
 
-Diese Unterscheidung verhindert einen typischen Denkfehler: Ein Docker-Image ist kein kleines Betriebssystem-Backup. Es ist eine Vorlage für die Anwendung.
+Als begrenztes Bild aus dem Alltag kannst du dir Folgendes merken:
 
-## Docker: Die Anwendung steht im Mittelpunkt
+- Docker ist wie eine eingerichtete Werkstattbox für eine bestimmte Aufgabe.
+- LXC ist wie eine Wohnung in einem gemeinsamen Haus: eigener Bereich, aber die Grundstruktur wird geteilt.
+- Eine VM ist eher ein eigenes kleines Haus auf einem virtuellen Grundstück.
 
-Ein Docker-Container ist aus Sicht des Hosts ein isolierter Prozess. Er bekommt eine eigene Sicht auf Dateien, Prozesse, Netzwerk und Hostnamen. Das Image bringt die Dateien, Laufzeitbibliotheken, den Anwendungscode und den Startbefehl mit.[1]
+Die Analogie erklärt die Ebenen, aber nicht Sicherheit oder Geschwindigkeit. Dafür zählen die konkrete Konfiguration und der Dienst.
 
-Das passt gut, wenn du eine konkrete Anwendung betreiben möchtest und dafür bereits ein Linux-System zur Verfügung steht. Bei einer Anwendung mit mehreren Bestandteilen startest du häufig mehrere Container, zum Beispiel einen für die Webanwendung und einen für die Datenbank. Jeder Bestandteil lässt sich einzeln ersetzen.[1]
+## Docker: Die App steht im Mittelpunkt
 
-Docker trennt Anwendung und Daten bewusst:
+Ein Docker-Container ist ein abgeschirmter Prozess. Das **Image** liefert die Dateien und Abhängigkeiten, die die App zum Starten braucht. Der laufende Container ist die daraus gestartete Instanz.[1]
 
-- Das Image beschreibt, wie der Dienst gestartet wird.
-- Der Container ist die laufende Instanz.
-- Volumes oder Bind Mounts bewahren Daten und Konfiguration außerhalb der kurzlebigen Container-Schicht auf.[1]
+Dauerhafte Daten gehören nicht nur in die beschreibbare Schicht des Containers. Docker nutzt dafür **Volumes** oder **Bind Mounts**. Beides verbindet einen dauerhaften Speicherort mit dem Container; ein Bind Mount zeigt dabei direkt auf einen von dir gewählten Ordner des Hosts.[1]
 
-<img src="docker-illustration-anwendung.svg" alt="Praxisillustration (Mock-Oberfläche). Lernziel: erkennen, dass Anwendung und Laufzeit im Docker-Container liegen, dauerhafte Daten aber im angebundenen Volume." loading="eager" decoding="async" width="1200" height="720" style="display:block;width:100%;height:auto">
+![Mock-Illustration: Anwendung und Laufzeit liegen im Docker-Container, dauerhafte Daten in einem angebundenen Volume.](assets/docker-illustration-anwendung.svg)
 
-*Bildnachweis: klar als Illustration/Mock-Oberfläche gekennzeichnete, lokal erstellte MATMAKSA-Grafik aus dem Owner-Follow-up `t_8b07432e`; keine echte Softwareaufnahme, keine Logos und keine Labordaten. Original: `docker-illustration-anwendung.svg`; SHA256: `9bbc01adcf7bc109aaa646676e87dd09a75c99e9c439bacc9421a19d21337fb4`.*
+*Eigene Mock-Illustration, keine Aufnahme einer echten Oberfläche.*
 
-Diese Trennung hilft bei Updates: Du kannst einen Container durch eine neue Instanz aus einem neuen Image ersetzen, ohne die ausgelagerten Daten absichtlich zu löschen. Sie nimmt dir das Backup aber nicht ab. Ein falsch eingebundenes oder beschädigtes Datenverzeichnis bleibt falsch oder beschädigt.
+Docker passt gut, wenn das Projekt selbst eine gepflegte Container-Anleitung anbietet. Pi-hole dokumentiert beispielsweise einen offiziellen Weg mit Docker Compose.[5] Auch Jellyfin bietet neben Paketen für verschiedene Betriebssysteme eine offizielle Container-Installation an.[6]
 
-Docker ist für den Einstieg unnötig kompliziert, wenn du eigentlich ein vollständiges Betriebssystem kennenlernen möchtest, viele systemnahe Änderungen brauchst oder eine Software nur mit einem eigenen Gast-Kernel funktioniert.
+Docker ist dagegen nicht automatisch die beste Wahl, nur weil ein Container existiert. Bei Home Assistant ist Home Assistant OS für die meisten Nutzer die empfohlene Installationsart. Die Container-Variante ist ebenfalls offiziell, enthält aber nicht die in Home Assistant OS verfügbaren Apps.[4]
 
-## LXC: Ein Linux-System im Container
+## LXC: Ein kleines Linux-System
 
-Proxmox VE stellt neben KVM-VMs auch Linux-Container auf Basis von LXC bereit.[2][3] Ein solcher Container verhält sich eher wie ein kleines Linux-System: Er hat ein eigenes Dateisystem, eigene Benutzer und kann mehrere Linux-Dienste aufnehmen. Trotzdem läuft kein eigener Kernel im Container. LXC verwendet den Kernel des Proxmox-Hosts.[3]
+LXC steht für Linux Containers. Im Homelab begegnet dir LXC häufig zusammen mit **Proxmox VE**. Proxmox VE ist ein Betriebssystem mit Weboberfläche, über das du VMs und Linux-Container verwalten kannst. Es ist eine mögliche Plattform, keine Voraussetzung für Docker oder VMs.
 
-Das passt, wenn du einen Linux-Dienst getrennt vom Host verwalten möchtest und dabei gern mit einem normalen Linux-System arbeitest. Du kannst dich zum Beispiel per SSH anmelden, Pakete installieren und Dienste über das Init-System verwalten.
+Ein LXC-Systemcontainer hat eigene Dateien, Benutzer und Dienste, teilt aber den Kernel des Hosts. Proxmox unterstützt darin Linux-Systeme; Windows gehört in eine VM.[2]
 
-Die gemeinsame Kernelbasis setzt Grenzen. Proxmox nennt ausdrücklich, dass seine Container nur Linux-Distributionen ausführen können. Andere Gastbetriebssysteme wie Windows oder FreeBSD gehören in eine VM. Außerdem schränken Namespaces und blockierte Systemaufrufe den Zugriff auf Host-Ressourcen ein.[3]
+[![Offizielles Proxmox-Logo als Hinweis auf die optionale Verwaltungsplattform.](assets/proxmox-full-lockup-color.svg)](https://www.proxmox.com)
 
-LXC ist nicht einfach ein anderes Wort für Docker. Proxmox beschreibt seine klassischen Container vor allem als **Systemcontainer**.[3] Docker richtet seine Containerbeschreibung dagegen auf das Verpacken und Ausführen einer Anwendung aus.[1] Beide teilen einen Kernel, aber ihr Bedienmodell und ihr Lernziel sind verschieden.
+*Offizielles, unverändertes Proxmox-Logo. Proxmox ist hier eine optionale Plattform, keine Voraussetzung und kein Sponsor dieses Artikels. Quelle: [Proxmox Media Kit](https://proxmox.com/en/about/company-details/media-kit).*
 
-## VM: Ein vollständiger Gast mit eigenem Kernel
+LXC passt, wenn du einen Linux-Dienst wie auf einem kleinen Server verwalten möchtest, ohne für ihn einen vollständigen virtuellen Rechner zu starten. Du installierst Pakete und verwaltest Dienste innerhalb dieses Containers.
 
-Eine virtuelle Maschine bildet einen ganzen Rechner nach. Jede VM startet ein vollständiges Gastbetriebssystem mit eigenem Kernel. Der Hypervisor trennt die VM vom Host.[1] Proxmox VE nutzt für virtuelle Maschinen KVM und bietet LXC parallel als zweite Virtualisierungstechnik an.[2]
+Für den ersten Abend würde ich LXC nicht allein wegen eines zufälligen Community-Skripts wählen. Prüfe zuerst, welchen Installationsweg das jeweilige Projekt selbst dokumentiert. Pi-hole und Jellyfin zeigen gut, dass dieselbe App auf mehreren sinnvollen Wegen laufen kann.[5][6]
 
-Eine VM ist die passende Wahl, wenn du:
+![Offizielle Oberfläche von Proxmox VE 9.3 mit der Datacenter-Übersicht, Gastliste sowie den Schaltflächen Create VM und Create CT.](assets/proxmox-ve-9.3-dashboard.png)
 
-- ein anderes Betriebssystem als Linux ausführen willst,
-- einen eigenen Kernel oder besondere Kernel-Funktionen brauchst,
-- die Grenze zwischen Host und Gast klarer halten möchtest,
-- Docker in einem vollständig getrennten Linux-Gast betreiben willst.
+*Hersteller-Screenshot von Proxmox VE 9.3.0, nicht aus unserem Homelab. Er zeigt, wo VMs und Linux-Container in einer echten Verwaltungsoberfläche nebeneinander erscheinen. Quelle und Credit: [Proxmox Server Solutions GmbH, Media Kit](https://proxmox.com/en/about/company-details/media-kit).*
 
-Diese zusätzliche Ebene braucht mehr Ressourcen als ein Systemcontainer, weil ein vollständiges Gastbetriebssystem läuft. Dieser Artikel nennt bewusst keine pauschalen RAM-Minima oder Leistungswerte: Der Bedarf hängt vom Gastbetriebssystem und deinem Dienst ab.
+## VM: Ein vollständiger virtueller Rechner
 
-## Entscheidungstabelle
+Eine virtuelle Maschine startet ein vollständiges Gastbetriebssystem mit eigenem Kernel. Das kostet mehr Arbeitsspeicher und Speicherplatz als ein schlanker Systemcontainer, schafft aber eine klarere Grenze zwischen Host und Gast.[1]
 
-| Dein Ziel | Passende Startoption | Warum | Was du vorher klären musst |
+Eine VM passt, wenn du:
+
+- Windows oder ein anderes vollständiges Gastbetriebssystem brauchst,
+- Home Assistant OS virtualisiert betreiben möchtest,[4]
+- eine eigene Systembasis für Docker haben willst,
+- oder das komplette Linux-System einschließlich Startvorgang kennenlernen möchtest.
+
+Docker in einer Linux-VM ist eine verständliche Option, aber keine Pflicht. Docker kann ebenso auf einem vorhandenen unterstützten Linux-System laufen. Docker veröffentlicht dafür eigene Installationswege für unterstützte Plattformen.[7]
+
+![Schichtenmodell: Hardware, optionale Virtualisierung wie Proxmox, Linux-VM, Docker und App.](assets/02-schichten-docker-in-vm.svg)
+
+*Eigene schematische Grafik. Die Virtualisierungsebene ist optional.*
+
+## Welche Wahl passt zu welchem Projekt?
+
+| Dein Ziel | Sinnvolle Startoption | Warum | Vorher prüfen |
 |---|---|---|---|
-| Eine einzelne Anwendung aus einem gepflegten Image betreiben | Docker | Die Anwendung und ihre Abhängigkeiten bilden die zentrale Einheit. | Wo liegen Volume, Konfiguration und Backup? |
-| Einen Linux-Dienst wie auf einem kleinen Server verwalten | LXC | Du arbeitest in einem Linux-Systemcontainer, ohne einen eigenen Gast-Kernel zu starten. | Reicht der geteilte Host-Kernel für den Dienst? |
-| Windows, FreeBSD oder ein anderes Gastbetriebssystem nutzen | VM | LXC auf Proxmox unterstützt nur Linux-Gäste.[3] | Wie viel Speicherplatz und Arbeitsspeicher braucht der Gast wirklich? |
-| Einen eigenen Kernel oder eine klarere Host-Gast-Grenze brauchen | VM | Die VM bringt einen eigenen Kernel mit.[1] | Welche Geräte oder Verzeichnisse muss der Gast erreichen? |
-| Docker auf Proxmox lernen, ohne Docker direkt auf dem Proxmox-Host zu installieren | Linux-VM mit Docker | Host, Gastbetriebssystem und Docker-Anwendungen bleiben als Ebenen gut erkennbar. | Wo sicherst du VM-Konfiguration und Docker-Daten? |
-| Linux-Administration üben | LXC oder VM | LXC ist kompakter; die VM zeigt dir zusätzlich Boot- und Kernel-Ebene. | Willst du nur Dienste oder das vollständige System lernen? |
+| Eine App mit offizieller Container-Anleitung betreiben | Docker | App und Abhängigkeiten sind gemeinsam verpackt. | Wo liegen Konfiguration, Daten und Backup? |
+| Einen Linux-Dienst wie auf einem kleinen Server verwalten | LXC oder VM | Du arbeitest mit Paketen und Systemdiensten. | Nennt das Projekt diesen Weg als unterstützt? |
+| Home Assistant möglichst vollständig nutzen | Home Assistant OS auf eigener Hardware oder in einer VM | Das Projekt empfiehlt Home Assistant OS für die meisten Nutzer; Apps sind enthalten.[4] | Passt die offizielle Anleitung zu deiner Hardware? |
+| Pi-hole auf einem vorhandenen Docker-Host starten | Docker | Pi-hole stellt eine offizielle Compose-Anleitung bereit.[5] | DNS-Ports, feste Erreichbarkeit und Datenpfad |
+| Jellyfin betreiben | Paketinstallation oder Container | Jellyfin dokumentiert mehrere offizielle Wege.[6] | Medienzugriff und mögliche Hardwarebeschleunigung |
+| Windows oder einen eigenen Betriebssystemkern nutzen | VM | Die VM bringt das vollständige Gastbetriebssystem mit.[1] | RAM, Speicherplatz und Gerätezugriff |
+| Linux-Administration lernen | LXC oder VM | LXC ist kompakter; eine VM zeigt mehr vom vollständigen System. | Was möchtest du tatsächlich lernen? |
 
-Die Tabelle ist eine Entscheidungshilfe, kein Leistungstest. Es wurden für diesen Artikel keine Installationen, Benchmarks oder internen Lab-Systeme verwendet.
+Die App entscheidet mit. Es gibt keine allgemeine Regel wie "Pi-hole gehört immer in LXC" oder "Home Assistant gehört immer in Docker".
 
-## Docker in einer VM oder in LXC?
+## Reicht ein Mini-PC mit 8 GB RAM?
 
-Docker und VM schließen sich nicht aus. Eine häufig verständliche Schichtung lautet:
+Für ein kleines Lernsetup kann das reichen, aber die Zahl allein beantwortet die Frage nicht. Betriebssystem, App, Datenmenge und gleichzeitige Dienste zählen mit.
 
-1. Proxmox betreibt eine Linux-VM.
-2. In der VM läuft Docker.
-3. Docker startet deine Anwendung und bindet ein Datenverzeichnis oder Volume ein.
+Wenn du Proxmox einsetzen möchtest, trenne zwei Angaben aus der offiziellen Systemanforderung: Für eine Evaluation nennt Proxmox mindestens 1 GB RAM plus den Speicher der Gäste. Für einen produktiven Einsatz empfiehlt Proxmox mindestens 2 GB RAM für Betriebssystem und Proxmox-Dienste, ebenfalls zusätzlich zum Speicher der Gäste. ZFS oder Ceph brauchen weitere Reserven.[3] Plane auf einem 8-GB-Rechner daher nicht mehrere großzügig ausgestattete VMs, nur weil sie sich anlegen lassen.
 
-Das ist eine zusätzliche Ebene, aber die Zuständigkeiten bleiben gut sichtbar: Proxmox verwaltet die VM, Linux verwaltet Docker und Docker verwaltet die Anwendung. Docker dokumentiert ebenfalls, dass Container und VMs in der Praxis zusammen eingesetzt werden.[1]
+Ein sinnvoller Start ist ein einziger Gast oder Container mit einem überschaubaren Dienst. Beobachte danach den tatsächlichen Verbrauch. Für Jellyfin kann zum Beispiel die Video-Umwandlung wichtiger sein als eine pauschale RAM-Zahl; Jellyfin verweist dafür auf einen eigenen Hardware-Leitfaden.[6]
 
-Docker in einem LXC-Container ist ebenfalls ein verschachteltes Modell. Dafür müssen passende Container-Funktionen freigegeben und die Grenzen des geteilten Host-Kernels berücksichtigt werden. Proxmox weist darauf hin, dass verschachtelte Container innerhalb einer QEMU-VM für Anwendungsfälle mit maximaler Isolation und Live-Migration die empfohlene Variante bleiben.[3]
+## Dein nächster Schritt
 
-Für dein erstes Projekt ist die Linux-VM mit Docker daher oft leichter zu erklären und zu sichern. Wenn du LXC bereits verstehst und bewusst weniger Ebenen möchtest, kannst du eine verschachtelte Lösung später getrennt prüfen. Eine pauschale Sicherheits- oder Leistungsgarantie lässt sich daraus nicht ableiten.
+Wähle zuerst die App und öffne dann deren offizielle Installationsübersicht:
 
-## Ein sicherer erster Lernpfad
+1. **Home Assistant:** Nutze den offiziellen Installationsfinder. Er zeigt Home Assistant OS, VM und Container samt Unterschieden.[4]
+2. **Pi-hole mit vorhandenem Docker:** Lies die offizielle Docker-Compose-Anleitung und passe Ports, Passwort und Datenpfade an, bevor du etwas startest.[5]
+3. **Jellyfin:** Wähle in der offiziellen Übersicht zwischen Paket- und Containerinstallation.[6]
+4. **Docker erst kennenlernen:** Installiere Docker nur über den offiziellen Weg für dein Betriebssystem.[7] Danach führt Dockers Anfängeranleitung durch den ersten Container.[8]
 
-Starte mit genau einem Dienst. Cluster, Hochverfügbarkeit und automatische Migration lösen am Anfang kein Problem, das du für eine einzelne Anwendung verstehen musst.
-
-1. **Schreibe dein Ziel in einem Satz auf.** Beispiel: "Ich möchte eine lokale Webanwendung betreiben und ihre Daten sichern können."
-2. **Wähle anhand der Ebene.** Anwendung: Docker. Linux-System: LXC. Vollständiges Gastbetriebssystem: VM.
-3. **Notiere die Speicherorte.** Halte fest, wo Anwendung, Konfiguration und Nutzdaten liegen.
-4. **Plane den Rückweg.** Beschreibe, wie du die Anwendung neu aufsetzt und die Daten aus einer separaten Sicherung zurückspielst.
-5. **Teste nur lokal.** Eine Portfreigabe ins Internet gehört nicht zu dieser Entscheidung und ist für den ersten Test im Heimnetz nicht nötig.
-
-Erweitere erst danach. Wenn du die Datenpfade eines einzelnen Dienstes erklären und wiederherstellen kannst, hast du eine bessere Grundlage für den nächsten Dienst als mit einem vorschnell gebauten Cluster.
+Installiere nicht auf Verdacht direkt auf einem wichtigen Host. Notiere vor dem Start, wo Konfiguration und Nutzdaten liegen und wie du sie sichern würdest. Für den ersten Test brauchst du keine Router-Freigabe ins Internet.
 
 ## Häufige Fragen
 
 ### Ist ein Snapshot schon ein Backup?
 
-Nein. Ein Snapshot kann einen Zustand festhalten und eine Rückkehr erleichtern. Für ein belastbares Backup brauchst du eine getrennte Kopie der relevanten Konfiguration und Nutzdaten sowie einen nachvollziehbaren Wiederherstellungsweg. Docker-Image, Container, VM und Snapshot ersetzen diese Kopie nicht.
+Nein. Ein Snapshot hilft beim Zurückspringen auf einen früheren Zustand. Ein Backup ist eine getrennte Kopie der wichtigen Konfiguration und Nutzdaten mit einem geprüften Wiederherstellungsweg.
 
-### Braucht jede Variante einen Port?
+### Verliere ich Daten, wenn ich einen Docker-Container lösche?
 
-Ein Netzwerkdienst lauscht auf einem Port, unabhängig davon, ob er in Docker, LXC oder einer VM läuft. Die Verpackung ändert nicht das Grundprinzip. Je nach Netzwerkaufbau erreichst du den Dienst über die Adresse des Gasts oder über eine Weiterleitung vom Docker-Host. Für den ersten Test reicht das eigene Heimnetz; öffne nicht vorschnell einen Router-Port ins Internet.
+Daten in der beschreibbaren Container-Schicht werden mit dem Container entfernt. Korrekt eingebundene Volumes und Bind Mounts liegen außerhalb dieser Schicht.[1] Prüfe den Datenpfad trotzdem vor jedem Löschen oder Ersetzen.
 
-### Verliere ich beim Löschen eines Docker-Containers meine Daten?
+### Kann ich später wechseln?
 
-Daten in der beschreibbaren Container-Schicht werden mit dem Container entfernt. Daten in korrekt eingebundenen Volumes oder Bind Mounts liegen außerhalb dieser Schicht.[1] Prüfe den tatsächlichen Datenpfad und sichere ihn, bevor du einen Container löschst oder ersetzt.
-
-### Kann ich später von LXC zu einer VM oder zu Docker wechseln?
-
-Ja, aber meist nicht per Knopfdruck. Du setzt den Dienst in der neuen Umgebung erneut auf und überträgst Konfiguration und Nutzdaten über den vom Dienst vorgesehenen Export-, Backup- oder Migrationsweg. Eine saubere Trennung von Anwendung und Daten macht diesen Umzug leichter.
-
-### Was ist die einfachste Wahl?
-
-Die einfachste Wahl hängt von deinem Lernziel ab. Für eine einzelne paketierte Anwendung ist Docker meist der kürzeste Weg. Für einen klassischen Linux-Dienst ist LXC übersichtlich. Wenn du einen eigenen Kernel, ein anderes Betriebssystem oder eine klarere Grenze zum Host brauchst, nimm eine VM.
+Ja, meist durch eine Neuinstallation des Dienstes in der neuen Umgebung. Konfiguration und Nutzdaten überträgst du mit dem vom Projekt vorgesehenen Export-, Backup- oder Migrationsweg.
 
 ## Fazit
 
-Docker verpackt vor allem eine Anwendung. LXC stellt ein Linux-System als Container bereit. Eine VM startet ein vollständiges Gastbetriebssystem mit eigenem Kernel. Diese Ebenen können sich ergänzen; du musst sie nicht gegeneinander ausspielen.
+Docker verpackt vor allem eine App. LXC gibt dir ein kleines Linux-System. Eine VM gibt dir einen vollständigen virtuellen Rechner. Proxmox kann VMs und LXC verwalten, ist dafür aber nur eine mögliche Plattform.
 
-Wähle eine Variante für genau ein erstes Projekt. Dokumentiere vor dem Ausbau, wo Anwendung, Konfiguration und Daten liegen und wie du sie wiederherstellst.
-
-## Quellenmatrix
-
-| Aussage im Draft | Primärquelle | Verwendung und Grenze |
-|---|---|---|
-| Docker-Container sind isolierte Prozesse; Images sind unveränderliche Vorlagen; Daten in der beschreibbaren Schicht verschwinden mit dem Container. | [1] Docker Learn, "What is a container?" | Begriffe Docker-Container, Image, VM-Vergleich und persistente Daten. Keine simulierten Terminalausgaben oder Zeitangaben übernommen. |
-| Proxmox VE unterstützt KVM-VMs und LXC-Container. | [2] Proxmox VE, "Introduction" | Einordnung der beiden Proxmox-Virtualisierungstechniken. Cluster- und Marketingaussagen nicht als Empfehlung übernommen. |
-| Proxmox-LXC teilt den Host-Kernel, unterstützt Linux-Gäste und wird als Systemcontainer eingeordnet; verschachtelte Container in einer QEMU-VM bleiben für maximale Isolation und Live-Migration empfohlen. | [3] Proxmox Container Toolkit | LXC-Grenzen und Abgrenzung zum Anwendungscontainer. Keine pauschalen Performance- oder Sicherheitswerte übernommen. |
-| Entscheidungstabelle und Lernpfad | Redaktionelle Ableitung aus [1] bis [3] | Als Orientierung für Einsteiger formuliert, nicht als Benchmark oder Ergebnis eines eigenen Labortests. |
+Nimm für das erste Projekt den offiziell dokumentierten Weg deiner App, halte die Datenpfade fest und starte mit genau einem Dienst.
 
 ## Transparenz
 
-Dieser unveröffentlichte Draft enthält keine Affiliate-Links, Produktpreise, Benchmarks oder behaupteten Praxistests. Die technische Einordnung basiert auf den unten aufgeführten Herstellerdokumentationen, erneut geprüft am 24. November 2026. Die Entscheidungsempfehlungen sind redaktionelle Ableitungen für Einsteiger.
+Dieser unveröffentlichte Entwurf enthält keine Affiliate-Links und behauptet keine eigenen Installationen oder Benchmarks. Die technischen Aussagen und weiterführenden Wege wurden anhand der verlinkten Projektdokumentationen geprüft.
 
 ## Sources
 
-[1] https://docs.docker.com/learn/content/what-is-a-container — What is a container? | Docker Learn
-[2] https://pve.proxmox.com/wiki/Introduction — Introduction - Proxmox VE
-[3] https://pve.proxmox.com/pve-docs/chapter-pct.html — Proxmox Container Toolkit
+[1] https://docs.docker.com/learn/content/what-is-a-container
+[2] https://pve.proxmox.com/pve-docs/chapter-pct.html
+[3] https://pve.proxmox.com/wiki/System_Requirements
+[4] https://www.home-assistant.io/installation
+[5] https://docs.pi-hole.net/docker
+[6] https://jellyfin.org/docs/general/installation
+[7] https://docs.docker.com/engine/install
+[8] https://docs.docker.com/learn/content/run-your-first-container
